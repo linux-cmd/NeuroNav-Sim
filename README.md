@@ -11,6 +11,8 @@ It demonstrates robotics, computer vision, mapping, path planning, and robot con
 - downloaded AI models
 - expensive hardware
 
+[Devpost project](https://devpost.com/software/neuronav-sim)
+
 The project runs directly from VS Code using:
 
 ```bash
