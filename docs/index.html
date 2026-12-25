@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore how a simulated 2D robot turns sensor observations into a maze route.">
+<title>NeuroNav-Sim | Robot navigation in a maze</title>
+<style>
+:root{color-scheme:dark;--bg:#0e131d;--panel:#172232;--ink:#eef4ff;--muted:#b8c7dc;--accent:#89e5d7;--line:#314159}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main,footer{width:min(calc(100% - 2rem),64rem);margin-inline:auto}header{padding-block:3rem 1.25rem}
+.eyebrow{font-size:.78rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{line-height:1.12;margin:.3em 0 .45em}h1{font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-.06em}h2{font-size:clamp(1.4rem,3vw,2rem)}
+.lead{max-width:42rem;font-size:1.12rem;color:var(--muted)}a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.3rem}nav a{padding:.55rem .9rem;border:1px solid var(--line);border-radius:.6rem}
+figure{margin:0;border:1px solid var(--line);border-radius:.9rem;overflow:hidden;background:var(--panel)}
+img{display:block;width:100%;height:auto}figcaption{padding:.8rem 1rem;color:var(--muted)}
+section{margin-block:2rem}.stages{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+article{padding:1rem;background:var(--panel);border:1px solid var(--line);border-radius:.75rem}
+article p{margin:.3rem 0;color:var(--muted)}pre{overflow:auto;padding:1rem;background:var(--panel);border:1px solid var(--line);border-radius:.6rem}
+footer{padding-block:0 2rem;color:var(--muted)}
+</style>
+<main>
+<header>
+<p class="eyebrow">Python desktop project · Simulation only</p>
+<h1>NeuroNav-Sim</h1>
+<p class="lead">Watch a simulated robot explore a maze, map walls it has seen, and plan a route to a goal.</p>
+<nav aria-label="Project links"><a href="https://github.com/linux-cmd/NeuroNav-Sim#run-locally">Run the simulator</a><a href="https://devpost.com/software/neuronav-sim">Devpost</a></nav>
+</header>
+<figure>
+<img src="simulation.webp" width="1240" height="760" alt="Training Course simulator with a robot in a maze on the left, a red-obstacle camera view and occupancy map on the right">
+<figcaption>Actual simulator capture, showing Training Course after the first mapping and planning update.</figcaption>
+</figure>
+<section aria-labelledby="loop">
+<h2 id="loop">How it works</h2>
+<div class="stages">
+<article><h3>Sense</h3><p>A synthetic camera and range scan observe walls in the maze. OpenCV detects red obstacles in the rendered frame.</p></article>
+<article><h3>Map</h3><p>Store observations in a grid that separates free, occupied and unexplored cells.</p></article>
+<article><h3>Plan</h3><p>Use A* to find a route in mapped space or explore a frontier when no known route is available.</p></article>
+</div>
+</section>
+<section aria-labelledby="try">
+<h2 id="try">Try it locally</h2>
+<p>The interactive app uses Python, Pygame, NumPy and OpenCV. Follow the <a href="https://github.com/linux-cmd/NeuroNav-Sim#run-locally">Windows setup</a> and run <code>python app.py</code> in the virtual environment. The demo is not embedded in this webpage.</p>
+<p>The included headless smoke test covers camera, mapping, route generation, frame rendering and a short synthetic arrival. It does not establish real-world autonomy or success in every maze.</p>
+</section>
+</main>
+<footer>Built by Abhijay Panwar · <a href="https://github.com/linux-cmd/NeuroNav-Sim">Source</a></footer>
+</html>
