@@ -851,6 +851,9 @@ class NeuroNavSim:
         return footprint_grid
 
     def plan_path(self):
+        if self.goal_reached:
+            return
+
         start = world_to_cell(self.robot_pos)
         goal = world_to_cell(self.goal)
 
@@ -938,6 +941,9 @@ class NeuroNavSim:
 
         if distance(self.robot_pos, self.goal) < 18:
             self.goal_reached = True
+            self.exploring = False
+            self.path = []
+            self.path_world = []
             self.status = "Goal reached"
             self.explanation = "The robot reached the target."
             return
@@ -1329,7 +1335,7 @@ class NeuroNavSim:
             self.font_small,
             MUTED,
         )
-        y += 24
+        y += 17
 
         self.draw_wrapped_text(
             self.explanation,
@@ -1346,7 +1352,7 @@ class NeuroNavSim:
         self.draw_panel(rect, "Controls")
 
         self.draw_text(
-            "Mouse click inside world: set goal",
+            "CLICK: set goal",
             rect.x + 15,
             rect.y + 42,
             self.font_small,
@@ -1386,12 +1392,12 @@ class NeuroNavSim:
         )
 
     def draw_title(self):
-        self.draw_text("NeuroNav-Sim", 20, 725, self.font_big, WHITE)
+        self.draw_text("NeuroNav-Sim", 20, 739, self.font, WHITE)
 
         self.draw_text(
             "camera + range scan -> map -> frontier/A* -> movement",
             235,
-            732,
+            741,
             self.font_small,
             MUTED,
         )

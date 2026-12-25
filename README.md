@@ -1,31 +1,35 @@
 # NeuroNav-Sim
 
-**NeuroNav-Sim** is a beginner-friendly autonomous navigation simulator built with Python.
+A Python desktop simulator that lets a 2D robot explore a maze, build an occupancy map, and plan a route to a goal. It runs without a physical robot, ROS, a GPU, or downloaded models.
 
-It demonstrates robotics, computer vision, mapping, path planning, and robot control without requiring:
+![Training Course simulation: robot, synthetic camera and occupancy map](docs/simulation.webp)
 
-- a physical robot
-- ROS
-- Linux
-- a GPU
-- downloaded AI models
-- expensive hardware
+[Project showcase](docs/index.html) · [Devpost](https://devpost.com/software/neuronav-sim) · [MIT license](LICENSE)
 
-[Devpost project](https://devpost.com/software/neuronav-sim)
+## Run locally
 
-The project runs directly from VS Code using:
+Tested on Windows with Python 3.13.2. From the repository root, create a virtual environment and install the tested dependency versions:
 
-```bash
-python app.py
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python app.py
 ```
 
-Controls:
+On macOS or Linux the virtual environment interpreter is `.venv/bin/python`. A desktop display is needed for the interactive app; the smoke test does not open a window.
 
-- Mouse click inside the world to set a goal
-- Space to force a replan
-- G to place a random goal
-- N/P to switch difficulty levels
-- 1-4 to jump directly to a level
-- R to reset the current level
+In the Training Course, watch the blue robot and its first frontier target. Click a clear part of the world to move the goal, or use **Space** to replan, **G** for a random goal, **N/P** or **1–4** to switch levels, **R** to reset, and **Esc** to quit.
 
-The robot uses sensor-fusion mapping, risk-aware A* planning, frontier exploration, and harder built-in maze levels.
+## What the simulation demonstrates
+
+The simulator draws a synthetic camera view and uses OpenCV color segmentation to detect simulated red obstacles. A simulated range scan and the detections update an occupancy grid. A* searches mapped free space, or the robot moves toward a frontier to map more of the maze. The display shows the robot, planned route, camera view, and map side by side.
+
+These are simulation heuristics, not a trained AI model or a measured physical robotics result. Camera obstacle colors are fixed, range scans use the synthetic maze, and no claim is made that every goal or maze is always solvable.
+
+## Reproduce the smoke test
+
+```powershell
+.\.venv\Scripts\python smoke_test.py
+```
+
+The test exercises A* corner/unknown handling, one Training Course camera/map/render frame, level selection, and collision-free arrival in a short synthetic course. It checks that a later planning tick leaves “Goal reached” intact. Passing is not a benchmark or physical validation.
